@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.courthousenews.com/supreme-court-wont-block-firing-squad-execution-of-fort-hood-shooter/")
+	params.Set("query", "https://www.courthousenews.com/california-high-court-says-dam-owners-must-leave-water-for-fish/")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/courthousenews/article?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/courthousenews/article" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode query=https://www.courthousenews.com/supreme-court-wont-block-firing-squad-execution-of-fort-hood-shooter/
+  --data-urlencode query=https://www.courthousenews.com/california-high-court-says-dam-owners-must-leave-water-for-fish/

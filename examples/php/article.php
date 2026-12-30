@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://www.courthousenews.com/supreme-court-wont-block-firing-squad-execution-of-fort-hood-shooter/',
+    'query' => 'https://www.courthousenews.com/california-high-court-says-dam-owners-must-leave-water-for-fish/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/courthousenews/article?' . $params);

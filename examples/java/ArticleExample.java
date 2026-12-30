@@ -14,7 +14,7 @@ public class ArticleExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("https://www.courthousenews.com/supreme-court-wont-block-firing-squad-execution-of-fort-hood-shooter/");
+        String query = "query=" + enc("https://www.courthousenews.com/california-high-court-says-dam-owners-must-leave-water-for-fish/");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/courthousenews/article?" + query))

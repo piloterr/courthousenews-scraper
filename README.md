@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Courthouse News Scraper API by Piloterr – scrape Courthouse News data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=courthousenews-scraper"><img src="images/banner.png" alt="Courthouse News Scraper API by Piloterr – scrape Courthouse News data as JSON" width="100%"></a>
 </p>
 
 # Courthouse News Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=courthousenews-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Courthouse News Scraper API** lets you extract public data from Courthouse News as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Courthouse News Article API** — Read one Courthouse News story: headline, byline, timestamps, and paragraphs.
-- **Courthouse News Search API** — List Courthouse News stories from the front page or a keyword.
+- **Courthouse News Article API** — Get the title, summary, main image and body paragraphs of a Courthouse News story from its URL, for legal news monitoring and research.
+- **Courthouse News Search API** — List Courthouse News headlines and story links from the front page or a section URL, optionally filtered by keyword, to monitor court news.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Courthouse News Article API](#courthouse-news-article-api) | `/v2/courthousenews/article` | 100 | Read one Courthouse News story |
-| [Courthouse News Search API](#courthouse-news-search-api) | `/v2/courthousenews/search` | 100 | List Courthouse News stories from the front page or a keyword. |
+| [Courthouse News Article API](#courthouse-news-article-api) | `/v2/courthousenews/article` | 100 | Get the title, summary, main image and body paragraphs of a Courthouse News story from its URL, for legal news monitoring and research. |
+| [Courthouse News Search API](#courthouse-news-search-api) | `/v2/courthousenews/search` | 100 | List Courthouse News headlines and story links from the front page or a section URL, optionally filtered by keyword, to monitor court news. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=courthousenews-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Courthouse News Article API
 
-Read one Courthouse News story: headline, byline, timestamps, and paragraphs.
+Get the title, summary, main image and body paragraphs of a Courthouse News story from its URL, for legal news monitoring and research.
 
 `GET | POST https://api.piloterr.com/v2/courthousenews/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Courthouse News story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Courthouse News article URL. |
+| `query` | string | ✅ | URL of a story on courthousenews.com, such as a url value returned by Courthouse News Search. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/courthousenews/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.courthousenews.com/supreme-court-wont-block-firing-squad-execution-of-fort-hood-shooter/",
+        "query": "https://www.courthousenews.com/california-high-court-says-dam-owners-must-leave-water-for-fish/",
     },
     timeout=120,
 )
@@ -84,12 +84,13 @@ print(json.dumps(data, indent=2, ensure_ascii=False)[:2000])
 type CourthouseNewsArticle = {
   url?: string;
   title?: string;
+  image_url?: string;
   paragraphs?: string[];
   description?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.courthousenews.com/supreme-court-wont-block-firing-squad-execution-of-fort-hood-shooter/",
+  "query": "https://www.courthousenews.com/california-high-court-says-dam-owners-must-leave-water-for-fish/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/courthousenews/article?${params}`, {
@@ -110,7 +111,7 @@ POST https://api.piloterr.com/v2/courthousenews/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.courthousenews.com/supreme-court-wont-block-firing-squad-execution-of-fort-hood-shooter/"}
+{"query": "https://www.courthousenews.com/california-high-court-says-dam-owners-must-leave-water-for-fish/"}
 ```
 </details>
 
@@ -120,13 +121,14 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "url": "https://www.courthousenews.com/supreme-court-wont-block-firing-squad-execution-of-fort-hood-shooter/",
-  "title": "Supreme Court won’t block firing squad execution of Fort Hood shooter",
+  "url": "https://www.courthousenews.com/california-high-court-says-dam-owners-must-leave-water-for-fish/",
+  "title": "California high court says dam owners must leave water for fish",
+  "image_url": "https://imagedelivery.net/wKQ19LTSBT0ARz08tkssqQ/www.courthousenews.com/2023/10/tents-by-kern-river.jpeg/w=964,h=731,fit=scale-down",
   "paragraphs": [
-    "Nidal Malik Hasan made a last-minute bid to avoid becoming the first person executed by the military in over six decades.",
-    "WASHINGTON (CN) — In an emergency order on Friday, the Supreme Court**** refused to delay the Saturday execution of the former Army major…"
+    "The California Supreme Court upheld a trial court's order dealing with water flow in Kern River.",
+    "(CN) — For nearly half a century, the Kern River has usually run dry before it reaches Bakersfield, its water pulled away to supply the c…"
   ],
-  "description": "Nidal Malik Hasan made a last-minute bid to avoid becoming the first person executed by the military in over six decades."
+  "description": "The California Supreme Court upheld a trial court's order dealing with water flow in Kern River."
 }
 ```
 
@@ -134,14 +136,15 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
+| `url` | string | URL of the story that was read. |
+| `title` | string | Headline of the story. |
+| `image_url` | string | URL of the main image. |
+| `paragraphs` | string[] | Body text in reading order, one string per paragraph. |
+| `description` | string | Short summary published with the story. |
 
 ## Courthouse News Search API
 
-List Courthouse News stories from the front page or a keyword.
+List Courthouse News headlines and story links from the front page or a section URL, optionally filtered by keyword, to monitor court news.
 
 `GET | POST https://api.piloterr.com/v2/courthousenews/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -149,8 +152,8 @@ List Courthouse News stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Courthouse News URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | Keyword matched against headlines, or a URL on courthousenews.com to list its stories. Empty reads the front page. |
+| `page` | number | — | Page of the collected stories, 20 per page, starting at 1. |
 
 ### Python example
 
@@ -163,7 +166,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/courthousenews/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.courthousenews.com",
+        "query": "https://www.courthousenews.com/category/courts/",
     },
     timeout=120,
 )
@@ -191,7 +194,7 @@ type CourthouseNewsSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.courthousenews.com",
+  "query": "https://www.courthousenews.com/category/courts/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/courthousenews/search?${params}`, {
@@ -212,7 +215,7 @@ POST https://api.piloterr.com/v2/courthousenews/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.courthousenews.com"}
+{"query": "https://www.courthousenews.com/category/courts/"}
 ```
 </details>
 
@@ -224,8 +227,12 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "url": "https://www.courthousenews.com/supreme-court-wont-block-firing-squad-execution-of-fort-hood-shooter/",
-      "title": "Supreme Court won’t block firing squad execution of Fort Hood shooter"
+      "url": "https://www.courthousenews.com/christmas-eve-to-bring-rain-and-snow-in-northern-california-possible-flooding-in-the-south/",
+      "title": "Christmas Eve to bring rain and snow in Northern California, possible flooding in the south"
+    },
+    {
+      "url": "https://www.courthousenews.com/california-high-court-says-dam-owners-must-leave-water-for-fish/",
+      "title": "California high court says dam owners must leave water for fish"
     }
   ],
   "pagination": {
@@ -233,7 +240,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 20,
     "total_pages": 2,
-    "total_results": 30
+    "total_results": 27
   }
 }
 ```
@@ -242,10 +249,10 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Stories found: title and url, plus image_url when the listing shows an image inside the link. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (stories in this response), total_results and total_pages of the collected stories, and next, which is null here. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -279,7 +286,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Courthouse News plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Courthouse News plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=courthousenews-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -295,11 +302,11 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/courthousenews/article` **100**, `/v2/courthousenews/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/courthousenews/article` **100**, `/v2/courthousenews/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=courthousenews-scraper) for plans.
 
 ### What data does the Courthouse News API return?
 
-Each endpoint returns structured JSON: **Courthouse News Article** — `url`, `title`, `paragraphs`, `description`; **Courthouse News Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
+Each endpoint returns structured JSON: **Courthouse News Article** — `url`, `title`, `image_url`, `paragraphs`, `description`; **Courthouse News Search** — `results[]`, `results[].url`, `results[].title`, `pagination`, `pagination.next`, `pagination.page`.
 
 ### How do I paginate Courthouse News results?
 
@@ -338,20 +345,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=courthousenews-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=courthousenews-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=courthousenews-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=courthousenews-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Courthouse News is a trademark of its respective owner. This repository is not affiliated with or endorsed by Courthouse News. Examples are released under the MIT license.</sub>
